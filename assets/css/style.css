@@ -1,0 +1,346 @@
+/* Palette and base styles */
+:root {
+    --bg: #0d0d0d;
+    --panel: #121212;
+    --accent-purple: #1100ff;
+    --accent-cyan: #00ffff;
+    --accent-green: #39ff14;
+    --muted: #9a9a9a;
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, system-ui, Segoe UI, Arial;
+    background: var(--bg);
+    color: #e6e6e6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem
+}
+
+/* Header */
+.site-header {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 60;
+    background: linear-gradient(180deg, rgba(13, 13, 13, 0.7), transparent);
+    backdrop-filter: blur(6px);
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem
+}
+
+.brand .logo {
+    font-family: Orbitron, monospace;
+    color: var(--accent-purple);
+    font-weight: 700
+}
+
+.nav a {
+    color: var(--muted);
+    margin-left: 1rem;
+    text-decoration: none
+}
+
+/* Buttons */
+.btn-neon,
+.btn-neon:visited {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    color: #000;
+    padding: .6rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700
+}
+
+.btn-outline {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: .6rem .9rem;
+    border-radius: 8px;
+    color: var(--accent-cyan);
+    text-decoration: none
+}
+
+.btn-ghost {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.1rem
+}
+
+/* Hero */
+.hero {
+    display: flex;
+    align-items: stretch;
+    padding-top: 100px;
+    padding-bottom: 4rem;
+    gap: 2rem
+}
+
+.hero-left {
+    flex: 1
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.title {
+    font-family: Orbitron, monospace;
+    font-size: 2.6rem;
+    margin: .2rem 0;
+    color: var(--accent-purple)
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 1rem
+}
+
+.lead {
+    color: var(--muted);
+    max-width: 720px
+}
+
+.typing {
+    font-family: monospace;
+    margin: 1rem 0;
+    color: var(--accent-cyan)
+}
+
+.cursor {
+    color: var(--accent-green);
+    margin-left: 6px;
+    animation: blink 1s steps(2) infinite
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0
+    }
+}
+
+.hero-3d {
+    position: absolute;
+    right: 2rem;
+    top: 120px;
+    width: 360px;
+    height: 240px;
+    pointer-events: none
+}
+
+.card-terminal {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 1rem;
+    border-radius: 8px
+}
+
+.terminal-lines {
+    color: var(--muted);
+    font-family: monospace;
+    font-size: .9rem;
+    white-space: pre-wrap
+}
+
+/* Sections */
+.section {
+    padding: 6rem 0
+}
+
+.section-title {
+    font-family: Orbitron, monospace;
+    color: var(--accent-purple);
+    margin-bottom: 1rem
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem
+}
+
+.skill {
+    background: var(--panel);
+    padding: 1rem;
+    border-radius: 8px;
+    flex: 1 1 150px;
+    text-align: center
+}
+
+.skill img {
+    width: 48px;
+    height: 48px;
+    filter: invert(1)
+}
+
+/* Progress bars */
+.progress {
+    height: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: .5rem
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    border-radius: 99px;
+    transition: width 1.2s ease
+}
+
+/* Projects */
+.filters {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1rem
+}
+
+.filter {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    padding: .4rem .6rem;
+    border-radius: 6px;
+    cursor: pointer
+}
+
+.filter.active {
+    box-shadow: 0 0 18px rgba(138, 43, 226, 0.18);
+    color: var(--accent-purple)
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem
+}
+
+.project-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column
+}
+
+.project-card .thumb {
+    height: 160px;
+    background-size: cover;
+    background-position: center
+}
+
+.card-body {
+    padding: 1rem
+}
+
+.card-actions {
+    margin-top: 1rem
+}
+
+/* Services */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem
+}
+
+.service-card {
+    background: var(--panel);
+    padding: 1rem;
+    border-radius: 8px
+}
+
+/* Contact */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: .6rem;
+    margin-top: .4rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: transparent;
+    color: inherit
+}
+
+.form-actions {
+    margin-top: .6rem
+}
+
+.muted {
+    color: var(--muted)
+}
+
+/* Footer */
+.site-footer {
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--muted)
+}
+
+/* Responsive */
+@media(max-width:900px) {
+    .hero {
+        flex-direction: column;
+        padding-top: 80px
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr
+    }
+
+    .site-header .container {
+        padding: 1rem
+    }
+}
+
+/* Small animations */
+.btn-neon {
+    transition: transform .12s ease, box-shadow .12s ease
+}
+
+.btn-neon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 30px rgba(0, 255, 255, 0.06), 0 0 18px rgba(138, 43, 226, 0.08)
+}
+
+/* Utility */
+.hidden {
+    display: none !important
+}
